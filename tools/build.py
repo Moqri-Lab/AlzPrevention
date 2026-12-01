@@ -162,6 +162,7 @@ def report_link(text):
 
 
 UPDATES = [  # newest first; the home page shows the latest six
+    ("Dec 2026", '<a href="trials.html#trial-wellderlybrain">WellderlyBrain</a>, a 1,200-person lifestyle coaching study in APOE4 carriers, added to Prevention trials.'),
     ("Dec 2026", 'Two new trials on <a href="evidence.html">What works</a>: <a href="evidence.html#ev-latam-fingers">LatAm-FINGERS</a> (structured lifestyle programme improved cognition) and <a href="evidence.html#ev-choice">CHOICE</a> (hearing aids did not significantly slow progression in mild cognitive impairment).'),
     ("Nov 2026", '<a href="trials.html#trial-preventron">PrevenTRON</a>, a 1,600-person Phase 3 prevention trial of trontinemab, added; 20-year <a href="evidence.html#ev-active">ACTIVE</a> results; semaglutide’s negative EVOKE trials on <a href="drugs.html">Drugs</a>.'),
     ("Nov 2026", 'New <a href="drugs.html">Drugs</a> page: medicines in prevention trials, those that failed, and existing medicines with prevention signals.'),
@@ -287,6 +288,8 @@ pages["trials.html"] = head("Prevention trials", "Drug trials before symptoms",
     "Trials that treat people who have Alzheimer’s changes, or very high genetic risk, before memory problems begin. Ongoing trials first.") + f"""
     <section>
 {table("Prevention drug trials", ["Trial", "Drug", "Who", "Participants", "Status and result"], tr_rows, ids=[slug("trial", t[0]) for t in TRIALS])}
+      <h2 style="margin-top:40px">Lifestyle prevention studies now running</h2>
+{table("Lifestyle prevention studies", ["Study", "Intervention", "Who", "Participants", "Status"], [(f'<span class="dname">WellderlyBrain</span>' + link_pair(None, "", "https://clinicaltrials.gov/study/NCT07646054", "Registry"), "Digital lifestyle coaching: 16 virtual sessions with a wellness coach over a year (Scripps Research)", "APOE4 carriers aged 60–80 in the US, invited from 23andMe research participants", "1,200 planned", pill_link(pill("recruit", "Enrolling by invitation") + " Started August 2026; completion expected August 2028.", "https://clinicaltrials.gov/study/NCT07646054"))], ids=["trial-wellderlybrain"])}
       <p class="note">Status changes often; each status label links to the trial’s external record. To volunteer, search {src("https://clinicaltrials.gov/search?cond=Alzheimer+Disease&term=prevention", "ClinicalTrials.gov")} or use the Alzheimer’s Association’s {src("https://www.alz.org/alzheimers-dementia/research_progress/clinical-trials/trialmatch", "TrialMatch")}.</p>
     </section>"""
 
