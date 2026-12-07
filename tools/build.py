@@ -103,6 +103,11 @@ def shell(fname, title, body):
 """
 
 
+def root_paths(html):
+    """404.html is served for any missing URL, such as /trials/ or /old/page, so make its own links start at the site root."""
+    return re.sub(r'(href|src)="(?![a-z][a-z0-9+.-]*:|/|#)', r'\1="/', html)
+
+
 def new_tabs(html, own="alzprevent.org"):
     """Open links to other sites in a new tab."""
     def fix(m):
@@ -422,5 +427,5 @@ BASE = SITE_URL
 OUT.joinpath("CNAME").write_text("alzprevent.org\n")
 OUT.joinpath("robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 OUT.joinpath("sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{'' if f == 'index.html' else f}</loc></url>\n" for f, _, _ in PAGES) + "</urlset>\n")
-OUT.joinpath("404.html").write_text(new_tabs(shell("404.html", "Page not found", head("Page not found", "This page doesn’t exist", "It may have moved.") + '\n    <section><div class="prose"><p>Go to the <a href="index.html">home page</a>.</p></div></section>')))
+OUT.joinpath("404.html").write_text(root_paths(new_tabs(shell("404.html", "Page not found", head("Page not found", "This page doesn’t exist", "It may have moved.") + '\n    <section><div class="prose"><p>Go to the <a href="index.html">home page</a>.</p></div></section>'))))
 print("built", len(PAGES), "pages")
