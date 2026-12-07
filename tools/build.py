@@ -6,6 +6,7 @@ Usage, from the repository root:
 Writes the HTML pages and style.css into the repository root. Shares its
 layout with apoe4.science; only the accent colour and content differ.
 """
+import datetime
 import pathlib
 import re
 
@@ -93,7 +94,7 @@ def shell(fname, title, body):
   </main>
   <footer>
     <span>Maintained by <a href="https://www.linkedin.com/in/mahdimo/">Mahdi Moqri, PhD</a>, in a personal capacity. An educational resource, not medical advice. Sister site: <a href="https://apoe4.science">apoe4.science</a></span>
-    <span class="updated">Last reviewed November 2026 · <a href="about.html">About</a> · <a href="https://github.com/Moqri-Lab/AlzPrevention/issues">Suggest a correction</a></span>
+    <span class="updated">Last reviewed {LAST_REVIEWED} · <a href="about.html">About</a> · <a href="https://github.com/Moqri-Lab/AlzPrevention/issues">Suggest a correction</a></span>
   </footer>
 </div>
 {('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=' + chr(39) + '{"token": "' + CF_ANALYTICS_TOKEN + '"}' + chr(39) + '></script>') if CF_ANALYTICS_TOKEN else ''}
@@ -172,6 +173,9 @@ UPDATES = [  # newest first; the home page shows the latest six
     ("Nov 2026", 'FINGER, SPRINT MIND and ACHIEVE details checked against the published trials on <a href="evidence.html">What works</a>.'),
     ("Nov 2026", 'Site launched, as a sister site to <a href="https://apoe4.science">apoe4.science</a>.'),
 ]
+
+# The footer date follows the newest update above, so it can't fall behind.
+LAST_REVIEWED = datetime.datetime.strptime(UPDATES[0][0], "%b %Y").strftime("%B %Y")
 
 cards = [
     ("risk.html", "Risk factors", "The 14 changeable risk factors linked to nearly half of dementia."),
