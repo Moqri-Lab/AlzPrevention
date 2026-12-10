@@ -71,9 +71,13 @@ def shell(fname, title, body):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{doc_title}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Alzheimer’s Prevention">
 <meta property="og:url" content="{page_url}">
 <link rel="canonical" href="{page_url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE_URL}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="{DESC}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
