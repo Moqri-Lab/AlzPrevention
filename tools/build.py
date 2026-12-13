@@ -133,6 +133,7 @@ def pill_link(res, url):
 def table(label, cols, rows, ids=None):
     th = "".join(f"<th>{c}</th>" for c in cols)
     ids = ids or [None] * len(rows)
+    assert len(ids) == len(rows), f"table({label!r}): {len(ids)} ids for {len(rows)} rows"
     trs = "\n".join(
         "            <tr" + (f' id="{i}"' if i else "") + ">" + "".join(f'<td data-label="{c}"><span>{v}</span></td>' for c, v in zip(cols, r)) + "</tr>"
         for r, i in zip(rows, ids))
