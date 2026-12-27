@@ -396,10 +396,6 @@ pages["about.html"] = head("About", "About this site",
 
 css += """
 .geno small{line-height:1.5;max-width:34ch}
-:root{--stop:#b0234f}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--stop:#ec6b93}}
-:root[data-theme="dark"]{--stop:#ec6b93}
-.pill.stop{color:var(--stop)}
 .dname{font-weight:600;display:block}
 .maker{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
 .xlinks{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-top:4px;font-size:13px;font-weight:400}
