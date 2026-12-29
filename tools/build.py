@@ -273,7 +273,7 @@ TRIALS = [
     ("API Colombia", "https://www.businesswire.com/news/home/20220616005106/en/Genentech-Provides-Update-on-Alzheimers-Prevention-Initiative-Study-Evaluating-Crenezumab-in-Autosomal-Dominant-Alzheimers-Disease", "Crenezumab",
      "Members of a Colombian family with an early-onset PSEN1 mutation", "252 enrolled",
      pill("stop", "No significant benefit") + " Numerical trends favoured the drug, none significant (2022)."),
-    ("Generation Study 1", "https://clinicaltrials.gov/study/NCT02565511", "Umibecestat", "Cognitively unimpaired APOE4 homozygotes aged 60–75", "478 randomized",
+    ("Generation Study 1", "https://clinicaltrials.gov/study/NCT02565511", "Umibecestat", "Cognitively unimpaired APOE4 homozygotes aged 60–75", "480 randomized",
      pill("stop", "Stopped 2019") + " Umibecestat worsened cognition slightly; the program ended."),
 ]
 
